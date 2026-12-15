@@ -7,5 +7,7 @@
   "bonus_to": "",
   "news_key": "",
   "news_en": "",
-  "latest_version": ""
+  "latest_version": "",
+  "pass_per_day": 3,
+  "pass_gap_minutes": 60
 }
