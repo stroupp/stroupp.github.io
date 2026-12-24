@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marble Race Royale</title>
+<meta name="description" content="Race your country or your friends' names. Only one marble survives! Free game.">
+<meta property="og:title" content="Marble Race Royale">
+<meta property="og:description" content="Race your country or your friends' names. Only one marble survives!">
+<meta property="og:image" content="https://stroupp.github.io/marble/icon.png">
+<link rel="icon" href="icon.png">
+<script src="yonlendir.js"></script>
+<script>
+  // Phones go straight to their store; everything else sees the page below.
+  (function () {
+    var target = mrrRedirect(navigator.userAgent, navigator.maxTouchPoints || 0, mrrSource(location.search, location.pathname));
+    if (target) location.replace(target);
+  })();
+</script>
+<style>
+  :root { --bg: #f4f6fb; --card: #ffffff; --text: #1d2433; --dim: #5b6475; --btn: #1d2433; --btn-text: #ffffff; --line: #e3e7ee; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #10141d; --card: #1a202c; --text: #e8ecf3; --dim: #a3abba; --btn: #f2c94c; --btn-text: #1d2433; --line: #2a3242; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px;
+         background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { width: 100%; max-width: 380px; background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+         padding: 28px 20px; text-align: center; }
+  img { width: 112px; height: 112px; border-radius: 24px; }
+  h1 { font-size: 1.5rem; margin: 14px 0 6px; }
+  p { margin: 0 0 20px; color: var(--dim); }
+  a.btn { display: block; padding: 14px 16px; margin: 10px 0; border-radius: 12px; background: var(--btn); color: var(--btn-text);
+          font-weight: 700; text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.png" alt="Marble Race Royale icon">
+  <h1>Marble Race Royale</h1>
+  <p id="tagline">Race your country or your friends' names. Only one marble survives!</p>
+  <a class="btn" id="ios" href="#">Download on the App Store</a>
+  <a class="btn" id="play" href="#">Get it on Google Play</a>
+</main>
+<script>
+  (function () {
+    var T = {
+      en: ["Race your country or your friends' names. Only one marble survives!", "Download on the App Store", "Get it on Google Play"],
+      tr: ["Ülkeni ya da arkadaşlarının isimlerini yarıştır. Sadece bir bilye kalır!", "App Store'dan indir", "Google Play'den edinin"],
+      es: ["Corre con tu país o el nombre de tus amigos. ¡Solo una canica sobrevive!", "Descargar en la App Store", "Disponible en Google Play"],
+      pt: ["Corra com seu país ou o nome dos amigos. Só uma bolinha sobrevive!", "Baixar na App Store", "Disponível no Google Play"],
+      fr: ["Fais courir ton pays ou les prénoms de tes amis. Une seule bille survit !", "Télécharger dans l'App Store", "Disponible sur Google Play"],
+      de: ["Lass dein Land oder die Namen deiner Freunde rennen. Nur eine Murmel überlebt!", "Laden im App Store", "Jetzt bei Google Play"],
+      it: ["Fai correre il tuo paese o i nomi dei tuoi amici. Sopravvive solo una biglia!", "Scarica su App Store", "Disponibile su Google Play"],
+      pl: ["Wystaw do wyścigu swój kraj albo imiona znajomych. Przetrwa tylko jedna kulka!", "Pobierz z App Store", "Pobierz z Google Play"],
+      id: ["Balapkan negaramu atau nama temanmu. Cuma satu kelereng yang bertahan!", "Unduh di App Store", "Dapatkan di Google Play"],
+      vi: ["Cho quốc gia hoặc tên bạn bè cùng đua. Chỉ một viên bi trụ lại!", "Tải về trên App Store", "Tải trên Google Play"]
+    };
+    var lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    var t = T[lang] || T.en;
+    document.documentElement.lang = T[lang] ? lang : 'en';
+    document.getElementById('tagline').textContent = t[0];
+    var links = mrrLinks(mrrSource(location.search, location.pathname));
+    var ios = document.getElementById('ios');
+    ios.textContent = t[1];
+    ios.href = links.ios;
+    var play = document.getElementById('play');
+    play.textContent = t[2];
+    play.href = links.play;
+  })();
+</script>
+</body>
+</html>
