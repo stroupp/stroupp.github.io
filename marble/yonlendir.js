@@ -3,7 +3,7 @@
 // Source: the short address (/marble/ig, /marble/tt) or ?s=name; anything else counts as "web".
 var MRR = {
   appStoreId: '6826707341',
-  providerToken: '',          // "pt=" number from an App Store Connect campaign link (not a secret)
+  providerToken: '129669011', // "pt=" number from an App Store Connect campaign link (not a secret)
   playPackage: 'com.marbleraceroyale.game'
 };
 
