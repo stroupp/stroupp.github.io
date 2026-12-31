@@ -1,0 +1,10 @@
+{
+  "ads_on": true,
+  "ads_between": true,
+  "ads_rewarded": true,
+  "off": "",
+  "ad_quiet_ms": 1500,
+  "ad_click_rest": 2,
+  "ad_storm": 4,
+  "ad_storm_days": 7
+}
